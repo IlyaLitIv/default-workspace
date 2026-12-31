@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Chrome DevTools MCP",
+    "description": "Connects Google's Chrome DevTools MCP server for browser automation, debugging and performance traces in headless Chrome.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

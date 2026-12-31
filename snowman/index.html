@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#bfe2f5">
+  <title>Снеговик — зимняя история</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffffff'/%3E%3Cg stroke='%23d9642a' stroke-width='2.4' stroke-linecap='round' fill='none'%3E%3Cpath d='M16 6v20M7.2 11l17.6 10M24.8 11 7.2 21'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="day">
+  <main class="stage">
+    <canvas id="game" aria-label="Снежное поле. Зажмите снежный шар мышью и тяните его по полю, чтобы скатать снеговика."></canvas>
+
+    <header class="hud">
+      <div class="brand">
+        <span class="brand-flake" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3.5v25M5.2 9.7l21.6 12.6M26.8 9.7 5.2 22.3"/>
+            <path d="m12.6 5.4 3.4 3 3.4-3M12.6 26.6l3.4-3 3.4 3"/>
+            <path d="m4.6 14 4.3-1.2-.9-4.4M27.4 18l-4.3 1.2.9 4.4M27.4 14l-4.3-1.2.9-4.4M4.6 18l4.3 1.2-.9 4.4"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Снеговик</h1>
+          <p>зимняя история</p>
+        </div>
+      </div>
+
+      <nav class="controls" aria-label="Управление игрой">
+        <button id="themeBtn" class="btn btn-theme" type="button" aria-label="Время суток: день. Переключить на вечер" title="Переключить день и вечер">
+          <span class="icon-stack" aria-hidden="true">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.1"/>
+              <path d="M12 2.6v2.3M12 19.1v2.3M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.3M19.1 12h2.3M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/>
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19.6 14.6A8.2 8.2 0 0 1 9.4 4.4a8.6 8.6 0 1 0 10.2 10.2Z"/>
+              <path d="M17.2 4.1v2.4M16 5.3h2.4M20.4 8.2v1.6M19.6 9h1.6"/>
+            </svg>
+          </span>
+          <span id="themeLabel">День</span>
+        </button>
+
+        <button id="soundBtn" class="btn btn-sound" type="button" aria-pressed="true" aria-label="Звук включён. Отключить звук" title="Включить или отключить звук">
+          <span class="icon-stack" aria-hidden="true">
+            <svg class="icon icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 9.6h3.2L12 5.8v12.4l-4.8-3.8H4z"/>
+              <path d="M15.3 9.2a4 4 0 0 1 0 5.6M17.9 6.7a7.6 7.6 0 0 1 0 10.6"/>
+            </svg>
+            <svg class="icon icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 9.6h3.2L12 5.8v12.4l-4.8-3.8H4z"/>
+              <path d="m16 9.6 5 4.8m0-4.8-5 4.8"/>
+            </svg>
+          </span>
+          <span id="soundLabel">Звук</span>
+        </button>
+
+        <button id="resetBtn" class="btn btn-reset" type="button" aria-label="Слепить снеговика заново" title="Слепить заново">
+          <span class="icon-stack" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/>
+              <path d="M4.2 4.6v4.2h4.2"/>
+            </svg>
+          </span>
+          <span>Заново</span>
+        </button>
+      </nav>
+    </header>
+
+    <footer class="hintbar" aria-label="Подсказка">
+      <div class="pips" id="pips" aria-hidden="true">
+        <span class="pip pip-big"></span>
+        <span class="pip pip-mid"></span>
+        <span class="pip pip-small"></span>
+      </div>
+      <span class="hint-sep" aria-hidden="true"></span>
+      <p id="hintText" class="hint-text" role="status" aria-live="polite">Зажмите снежный ком и потяните по полю — шар начнёт расти.</p>
+    </footer>
+
+    <noscript>
+      <div class="noscript">Для игры нужен JavaScript — включите его в браузере и обновите страницу.</div>
+    </noscript>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/audio-assets.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/snowball.js"></script>
+  <script src="js/decorations.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

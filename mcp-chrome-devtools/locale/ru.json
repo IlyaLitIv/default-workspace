@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Chrome DevTools MCP",
+    "description": "Подключает MCP-сервер Chrome DevTools от Google: автоматизация браузера, отладка и запись performance-трасс в headless Chrome.",
+    "detail": "docs/DETAIL.md"
+  }
+}
